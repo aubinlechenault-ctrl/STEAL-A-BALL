@@ -1,28 +1,21 @@
 
 -- STEAL A BALL
--- Ball Collection System
+-- BALL COLLECTION SYSTEM
 
 local Players = game:GetService("Players")
 local CollectionService = game:GetService("CollectionService")
 
 local REWARD = 10
 
--- Create player coins
-Players.PlayerAdded:Connect(function(player)
-    local leaderstats = Instance.new("Folder")
-    leaderstats.Name = "leaderstats"
-    leaderstats.Parent = player
-
-    local coins = Instance.new("IntValue")
-    coins.Name = "Coins"
-    coins.Value = 0
-    coins.Parent = leaderstats
-end)
-
--- Configure collectible balls
 local function setupBall(ball)
-    if not ball:IsA("BasePart") then return end
-    if ball:GetAttribute("Configured") then return end
+
+    if not ball:IsA("BasePart") then
+        return
+    end
+
+    if ball:GetAttribute("Configured") then
+        return
+    end
 
     ball:SetAttribute("Configured", true)
 
@@ -34,14 +27,20 @@ local function setupBall(ball)
     prompt.Parent = ball
 
     prompt.Triggered:Connect(function(player)
-        local stats = player:FindFirstChild("leaderstats")
-        local coins = stats and stats:FindFirstChild("Coins")
 
-        if coins then
-            coins.Value += REWARD
-            ball:Destroy()
+        local leaderstats = player:FindFirstChild("leaderstats")
+        local coins = leaderstats and leaderstats:FindFirstChild("Coins")
+
+        if not coins then
+            return
         end
+
+        coins.Value += REWARD
+
+        ball:Destroy()
+
     end)
+
 end
 
 for _, ball in ipairs(CollectionService:GetTagged("CollectibleBall")) do
@@ -50,4 +49,4 @@ end
 
 CollectionService:GetInstanceAddedSignal("CollectibleBall"):Connect(setupBall)
 
-print("STEAL A BALL collection system loaded!")
+print("STEAL A BALL: Ball Collection System loaded!")
