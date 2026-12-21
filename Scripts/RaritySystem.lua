@@ -1,35 +1,48 @@
 
--- STEAL A BALL - Rarity System
+-- STEAL A BALL
+-- RARITY SYSTEM
 
-local Rarities = {
+local RaritySystem = {}
+
+RaritySystem.Rarities = {
     Common = {
-        Multiplier = 1
+        Multiplier = 1,
+        Chance = 50
     },
+
     Rare = {
-        Multiplier = 2
+        Multiplier = 2,
+        Chance = 25
     },
+
     Epic = {
-        Multiplier = 5
+        Multiplier = 5,
+        Chance = 15
     },
+
     Legendary = {
-        Multiplier = 10
+        Multiplier = 10,
+        Chance = 8
     },
+
     Mythical = {
-        Multiplier = 25
+        Multiplier = 25,
+        Chance = 2
     }
 }
 
-local function GetReward(rarity)
-    local data = Rarities[rarity]
+function RaritySystem.GetReward(rarity)
+    local data = RaritySystem.Rarities[rarity]
 
-    if data then
-        return 10 * data.Multiplier
+    if not data then
+        return 10
     end
 
-    return 10
+    return 10 * data.Multiplier
 end
 
-return {
-    Rarities = Rarities,
-    GetReward = GetReward
-}
+function RaritySystem.GetRarity(rarity)
+    return RaritySystem.Rarities[rarity]
+end
+
+return RaritySystem
