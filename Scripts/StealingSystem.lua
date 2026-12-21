@@ -1,7 +1,11 @@
 
--- STEAL A BALL - Stealing System
+-- STEAL A BALL
+-- STEALING SYSTEM
 
-local function CanSteal(thief, owner, item)
+local StealingSystem = {}
+
+function StealingSystem.CanSteal(thief, owner, item)
+
     if not thief or not owner or not item then
         return false
     end
@@ -10,11 +14,11 @@ local function CanSteal(thief, owner, item)
         return false
     end
 
-    if item:GetAttribute("Protected") then
+    if item:GetAttribute("Protected") == true then
         return false
     end
 
     return true
 end
 
-return CanSteal
+return StealingSystem
