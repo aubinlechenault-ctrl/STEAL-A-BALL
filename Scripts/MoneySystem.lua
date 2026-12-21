@@ -1,10 +1,12 @@
 
 -- STEAL A BALL
--- Money System
+-- MONEY SYSTEM
 
 local Players = game:GetService("Players")
 
-Players.PlayerAdded:Connect(function(player)
+local STARTING_COINS = 100
+
+local function setupPlayer(player)
 
     local leaderstats = player:FindFirstChild("leaderstats")
 
@@ -19,10 +21,16 @@ Players.PlayerAdded:Connect(function(player)
     if not coins then
         coins = Instance.new("IntValue")
         coins.Name = "Coins"
-        coins.Value = 0
+        coins.Value = STARTING_COINS
         coins.Parent = leaderstats
     end
 
-end)
+end
 
-print("STEAL A BALL - Money System loaded!")
+Players.PlayerAdded:Connect(setupPlayer)
+
+for _, player in ipairs(Players:GetPlayers()) do
+    setupPlayer(player)
+end
+
+print("STEAL A BALL: Money System loaded!")
